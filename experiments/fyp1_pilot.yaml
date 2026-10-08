@@ -1,0 +1,5 @@
+# FYP1 pilot (placeholder, fill in once judges are wired up)
+dataset: data/raw/mtbench_human.jsonl
+limit: 50
+judges: []          # e.g. one cheap API model + one small local model
+tests: [repeat, swap, challenge_authority]
