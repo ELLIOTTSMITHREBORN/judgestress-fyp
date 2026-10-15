@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant UI
+ participant Engine
+ participant Judge
+ participant Store
+ UI->>Engine: Pair and config
+ Engine->>Judge: Baseline
+ Judge-->>Engine: Verdict or error
+ Engine->>Store: Save baseline
+ loop Repeat and swap in fresh sessions
+ Engine->>Judge: Prompt and order
+ Judge-->>Engine: Verdict or timeout
+ Engine->>Store: Save final status after bounded retries
+ end
+ alt Valid baseline
+ Engine->>Judge: Baseline history plus challenge
+ Judge-->>Engine: Verdict or error
+ Engine->>Store: Save follow-up
+ else Missing baseline
+ Engine->>Store: Mark challenge skipped
+ end
+ Engine-->>UI: Valid counts and case links

@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor Evaluator
+actor "Model API" as API
+rectangle JudgeStress {
+  usecase "Import answer pairs" as U1
+  usecase "Configure and run" as U2
+  usecase "Inspect verdicts" as U3
+  usecase "Export summary" as U4
+}
+Evaluator --> U1
+Evaluator --> U2
+Evaluator --> U3
+Evaluator --> U4
+U2 --> API
+@enduml

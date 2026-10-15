@@ -1,0 +1,13 @@
+flowchart TD
+ A[Choose dataset] --> B{Valid input}
+ B -->|No| C[Explain row errors]
+ C --> A
+ B -->|Yes| D[Preview anonymised pairs]
+ D --> E[Choose judges and budget]
+ E --> F[Start and monitor progress]
+ F --> G{All responses valid}
+ G -->|No| H[Inspect failed tasks]
+ H --> I[Review valid totals]
+ G -->|Yes| I
+ I --> J[Compare original and mapped labels]
+ J --> K[Export results]

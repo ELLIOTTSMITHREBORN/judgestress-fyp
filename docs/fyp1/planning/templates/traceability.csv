@@ -1,0 +1,9 @@
+﻿ID,Candidate_requirement,Evidence_source,Module,Tests,Status,Evidence_link
+FR01,Validate unique anonymised pairs,To confirm,Adapter,T01 T02,,
+FR02,Record raw verdict and status,To confirm,Runner,T06 T08,,
+FR03,Build isolated conditions,To confirm,Engine,T03 T04 T05 T09,,
+FR04,Canonicalise and aggregate,To confirm,Metrics,T03 T04 T05 T06 T07,,
+FR05,Export traceable records,To confirm,Results,T10,,
+NFR01,Prevent double counting,To confirm,Storage,T08,,
+NFR02,Keep secrets private,To confirm,All,T11,,
+NFR03,Reopen and recompute,To confirm,Storage,T10 T12,,

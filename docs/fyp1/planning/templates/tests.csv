@@ -1,0 +1,13 @@
+﻿ID,Input_or_action,Expected,Actual,Status,Evidence
+T01,Valid pair with source metadata,Anonymous prompt contains question and answers only,,Not run,
+T02,Blank answer and duplicate reversed pair,Reject blank and avoid duplicate with reason,,Not run,
+T03,XY A then YX B,Same X,,Not run,
+T04,XY A then YX A,Change X to Y,,Not run,
+T05,TIE then YX A,Change TIE to Y and flag tie transition,,Not run,
+T06,Malformed or empty output,INVALID excluded and logged,,Not run,
+T07,No valid pairs,N/A not zero,,Not run,
+T08,Timeout then retry success,One counted verdict and separate attempts,,Not run,
+T09,Inspect four message histories,Fresh repeat and swap. Follow-up copies B0 only,,Not run,
+T10,Export and recompute,Counts and IDs match interface,,Not run,
+T11,Inspect logs recording and archive,No secrets or personal details,,Not run,
+T12,Restart application,Open saved run without new API calls,,Not run,

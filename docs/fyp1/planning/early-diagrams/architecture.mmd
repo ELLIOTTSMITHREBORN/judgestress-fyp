@@ -1,0 +1,13 @@
+flowchart TD
+ U[Evaluator] --> UI[Local interface]
+ UI --> M1[Validate and anonymise]
+ M1 --> P[(Pair manifest)]
+ UI --> C[Run controller]
+ P --> C
+ C --> M3[Build condition and order]
+ M3 --> M2[Judge adapter]
+ M2 <-->|Sanitised prompt and verdict| API[External model]
+ M2 --> V[(Verdicts and errors)]
+ V --> S[Normalise and aggregate]
+ S --> UI
+ S --> F[CSV export]
