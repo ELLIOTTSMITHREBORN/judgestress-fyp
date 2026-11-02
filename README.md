@@ -33,6 +33,7 @@ Main dataset: [MT-Bench human judgments](https://huggingface.co/datasets/lmsys/m
 ```bash
 python scripts/download_mtbench.py      # writes data/raw/mtbench_human.jsonl and mtbench_gpt4_pair.jsonl
 python scripts/peek_pairs.py --n 10     # print the first 10 human-labelled pairs
+python scripts/make_pilot_set.py        # FYP1 pilot: 50 pairs across 8 categories, votes merged, ties dropped
 ```
 
 ## Tests
