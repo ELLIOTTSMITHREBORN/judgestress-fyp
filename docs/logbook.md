@@ -6,3 +6,4 @@
 | 2026-10-15 | AP1 planning document, early architecture/sequence/use-case sketches and tracking templates | Complete Chapter 2 literature review and comparison matrices |
 | 2026-10-24 | Chapter 2 literature review and LLM-as-a-Judge comparison matrices | Implement stratified 50-pair MT-Bench pilot sampler |
 | 2026-11-02 | Stratified 50-pair pilot set sampling with majority-vote merging and tie filtering | Draft initial requirements specification and RTM |
+| 2026-11-11 | Earlier requirements specification and RTM drafts for AP1 review | Build clickable HTML prototype demo for walkthrough |
