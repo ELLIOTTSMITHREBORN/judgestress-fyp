@@ -7,3 +7,4 @@
 | 2026-10-24 | Chapter 2 literature review and LLM-as-a-Judge comparison matrices | Implement stratified 50-pair MT-Bench pilot sampler |
 | 2026-11-02 | Stratified 50-pair pilot set sampling with majority-vote merging and tie filtering | Draft initial requirements specification and RTM |
 | 2026-11-11 | Earlier requirements specification and RTM drafts for AP1 review | Build clickable HTML prototype demo for walkthrough |
+| 2026-11-18 | Early interactive HTML prototype demo (JudgeStress-Demo.html) | Finalise system architecture, use-case, ERD and sequence diagrams |
