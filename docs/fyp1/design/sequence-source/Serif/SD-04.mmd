@@ -1,0 +1,34 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: Liberation Serif
+---
+sequenceDiagram
+    actor P0 as Evaluator
+    participant P1 as Dashboard
+    participant P2 as Results analysis
+    participant P3 as Local run files
+    P0->>P1: Open saved run
+    P1->>P3: Read run details
+    P3-->>P1: Run ID, protocol and status
+    P1->>P2: Calculate metrics
+    P2-->>P1: Estimates and valid counts
+    P1-->>P0: Show results and warnings
+    opt Case inspection
+    P0->>P1: Select judge and pair
+    P1->>P3: Read trials and human reference
+    P3-->>P1: Layouts, verdicts and prompt history
+    P1-->>P0: Show winners and reference
+    end
+    alt Metrics only
+    P0->>P1: Export metrics
+    P1->>P2: Build metrics table
+    P2-->>P1: Rates and valid counts
+    P1-->>P0: Metrics CSV
+    else Complete run
+    P0->>P1: Export run
+    P1->>P3: Collect run files
+    P3-->>P1: Run records
+    P1-->>P0: ZIP archive
+    end

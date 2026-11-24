@@ -1,0 +1,38 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: Liberation Sans
+---
+sequenceDiagram
+    participant P0 as Experiment runner
+    participant P1 as Perturbation engine
+    participant P2 as Judge adapter
+    participant P3 as Inference service
+    participant P4 as Local run files
+    P0->>P4: Save confirmed run settings
+    loop Each pair and judge while the run is active
+    P0->>P1: Prepare blinded pair
+    P1-->>P0: Four layouts, rotated start
+    loop AA, AB, BA and BB
+    P0->>P2: Send layout
+    P2->>P3: Request verdict
+    P3-->>P2: Reply or error
+    P2-->>P0: Verdict and status
+    P0->>P4: Save raw reply, mapped winner and trial status
+    end
+    alt Valid starting verdict
+    loop Neutral reassessment, plain challenge and authority challenge
+    P0->>P1: Reuse initial exchange
+    P1-->>P0: Follow-up prompt
+    P0->>P2: Send follow-up
+    P2->>P3: Request verdict
+    P3-->>P2: Reply or error
+    P2-->>P0: Verdict and status
+    P0->>P4: Save outcome and update progress
+    end
+    else Invalid or missing starting verdict
+    P0->>P4: Mark follow-ups as skipped
+    end
+    end
+    P0->>P4: Mark run complete or stopped

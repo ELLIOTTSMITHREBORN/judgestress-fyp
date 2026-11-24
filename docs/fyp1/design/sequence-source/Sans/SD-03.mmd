@@ -1,0 +1,26 @@
+---
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: Liberation Sans
+---
+sequenceDiagram
+    participant P0 as Results Explorer
+    participant P1 as Results analysis
+    participant P2 as Local run files
+    P0->>P1: Select run and judges
+    P1->>P2: Read manifest and verdicts
+    P2-->>P1: Protocol and trial records
+    P1->>P1: Map labels to original responses
+    loop Each metric
+    P1->>P1: Find pairs valid for all selected judges
+    alt Shared pairs available
+    P1->>P1: Compare winners across layouts
+    P1->>P1: Compare follow-ups with the initial verdict
+    P1->>P1: Calculate rates and question-level intervals
+    else No shared pairs
+    P1->>P1: Record zero valid pairs and omit the rate
+    end
+    end
+    P1->>P1: Apply Holm correction to eligible tests
+    P1-->>P0: Estimates, valid counts, intervals and warnings
