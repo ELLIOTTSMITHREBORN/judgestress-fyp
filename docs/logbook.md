@@ -9,3 +9,4 @@
 | 2026-11-11 | Earlier requirements specification and RTM drafts for AP1 review | Build clickable HTML prototype demo for walkthrough |
 | 2026-11-18 | Early interactive HTML prototype demo (JudgeStress-Demo.html) | Finalise system architecture, use-case, ERD and sequence diagrams |
 | 2026-11-24 | System architecture, use-case specifications, ERD and sequence diagrams | Connect PairSample, judge adapters, perturbation engine and initial Streamlit viewer |
+| 2026-11-29 | Connected FYP1 pilot pipeline (PairSample, judge adapters, perturbation engine, paired metrics, Streamlit viewer) | Split local pilot runner and five-page dashboard work into parallel branches |

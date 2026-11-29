@@ -1,5 +1,9 @@
-# FYP1 pilot (placeholder, fill in once judges are wired up)
-dataset: data/raw/mtbench_human.jsonl
+# Run scripts/make_pilot_set.py first. Use the exact installed model IDs.
+dataset: data/processed/fyp1_pilot.jsonl
 limit: 50
-judges: []          # e.g. one cheap API model + one small local model
+judges: []
+# Example replacement for the line above:
+# judges:
+#   - {provider: ollama, model: your-local-model}
+#   - {provider: openai, model: your-api-model}
 tests: [repeat, swap, challenge_authority]

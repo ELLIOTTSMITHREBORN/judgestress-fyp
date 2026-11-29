@@ -60,3 +60,10 @@ def test_stratified_sample_moves_spare_slots():
     merged, _ = merge_votes(votes)
     out = stratified_sample(merged, 10, seed=0)
     assert len(out) == 10
+
+
+def test_plurality_without_strict_majority_is_contested():
+    votes = [vote(81, "a", "b", label, str(i))
+             for i, label in enumerate(("A", "A", "B", "tie"))]
+    merged, stats = merge_votes(votes)
+    assert not merged and stats.dropped_contested == 1

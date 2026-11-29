@@ -70,8 +70,8 @@ def merge_votes(samples: list[PairSample]) -> tuple[list[PairSample], MergeStats
             stats.multi_annotator_groups += 1
             if len(counts) == 1:
                 stats.unanimous_multi_groups += 1
-        (top, top_n), *rest = counts.most_common()
-        if rest and rest[0][1] == top_n:
+        (top, top_n) = counts.most_common(1)[0]
+        if top_n * 2 <= len(votes):
             stats.dropped_contested += 1
             continue
         if top == "tie":

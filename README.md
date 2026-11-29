@@ -52,3 +52,37 @@ docs/              requirements, design, logbook
 data/              local data (git-ignored)
 tests/             unit tests
 ```
+
+## FYP1 pilot
+
+From the repository root, with the virtual environment active:
+
+```bash
+pip install -e ".[dev,judges,ui]"
+python scripts/run_pilot.py
+python -m streamlit run src/judgestress/ui/app.py
+```
+
+Without `--live`, the runner uses the test fixture and an offline judge that always
+chooses the first position. After merging votes and dropping ties, the one remaining
+pair should flip on swap only. This checks the implementation, not any model.
+
+For real runs, create the processed pilot set as above. Replace the empty judges
+list in `experiments/fyp1_pilot.yaml` with installed model IDs. Set environment
+variables in your shell (.env is not automatically sourced). Ollama uses
+`OLLAMA_HOST` without /v1. For an OpenAI-compatible endpoint, including vLLM,
+use provider openai and set `OPENAI_BASE_URL` including /v1. The default is the
+hosted OpenAI API. Set `OPENAI_API_KEY` only for the intended endpoint.
+Check where prompts will go and any billing before using live mode.
+
+```bash
+python scripts/run_pilot.py --live --limit 1
+```
+
+Inspect that run first. Remove the limit override to use the configured sample count.
+Each judge receives one baseline and one request per configured test per pair.
+Add `neutral` to the tests list for a matched re-ask. Both follow-ups branch
+independently from the baseline. Runs are serial, without retries.
+The viewer reads completed runs in results/. Each run has a manifest, private
+verdicts.jsonl containing conversations, and summary.csv. Do not publish the raw
+logs. See [protocol and limitations](docs/fyp1-protocol.md).
