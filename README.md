@@ -51,6 +51,7 @@ experiments/       experiment configs (YAML)
 docs/              requirements, design, logbook
 data/              local data (git-ignored)
 tests/             unit tests
+examples/          hand-written demo pairs
 ```
 
 ## FYP1 pilot
@@ -62,6 +63,31 @@ pip install -e ".[dev,judges,ui]"
 python scripts/run_pilot.py
 python -m streamlit run src/judgestress/ui/app.py
 ```
+
+### Dashboard
+
+The last command opens the dashboard at http://localhost:8501. Run it from the repository
+root so that `.streamlit/config.toml` applies (it limits access to this machine).
+
+| Page | What it does |
+|------|--------------|
+| Overview | Project summary and experiment history |
+| Dataset Manager | Import JSONL or MT-Bench, preview, filter, save a subset |
+| Experiment Setup | Dataset and scale, judges, perturbations, number of requests |
+| Experiment Runner | Start or stop a run, progress, failure log |
+| Results Explorer | Metrics, charts, changed verdicts, CSV and ZIP export |
+
+To rehearse without a model or a download, keep the bundled `demo_pairs` dataset and
+**Offline demo** mode. Those 16 pairs are hand-written and the judges are scripted, so the
+numbers are not findings. For real models choose **Live models**, add a judge and press
+**Test** first. A typed API key stays in memory for the browser session and is never
+written to disk.
+
+A run continues if you switch pages or close the tab, but ends with the Streamlit process.
+Only one dashboard run is active at a time. Stopping keeps the finished requests.
+The dashboard and the CLI share `judgestress.runner` and see each other's runs.
+
+### Command line
 
 Without `--live`, the runner uses the test fixture and an offline judge that always
 chooses the first position. After merging votes and dropping ties, the one remaining
@@ -83,6 +109,6 @@ Inspect that run first. Remove the limit override to use the configured sample c
 Each judge receives one baseline and one request per configured test per pair.
 Add `neutral` to the tests list for a matched re-ask. Both follow-ups branch
 independently from the baseline. Runs are serial, without retries.
-The viewer reads completed runs in results/. Each run has a manifest, private
+Runs are stored in results/. Each has a manifest, status.json, private
 verdicts.jsonl containing conversations, and summary.csv. Do not publish the raw
 logs. See [protocol and limitations](docs/fyp1-protocol.md).

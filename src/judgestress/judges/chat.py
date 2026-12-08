@@ -3,23 +3,37 @@ import os
 
 import httpx
 
+HOSTED_OPENAI = "https://api.openai.com/v1"
+
+
+def default_endpoint(provider: str) -> str:
+    if provider == "ollama":
+        base = os.getenv("OLLAMA_HOST") or "http://localhost:11434"
+        return base.rstrip("/") + "/v1"
+    if provider == "openai":
+        return (os.getenv("OPENAI_BASE_URL") or HOSTED_OPENAI).rstrip("/")
+    raise ValueError("Expected ollama or openai")
+
 
 class ChatJudge:
-    def __init__(self, model: str, provider: str, transport=None):
-        if provider == "ollama":
-            base = os.getenv("OLLAMA_HOST") or "http://localhost:11434"
-            base = base.rstrip("/") + "/v1"
-            key = None
-        elif provider == "openai":
-            base = os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+    def __init__(self, model: str, provider: str, transport=None, base_url=None, api_key=None):
+        default = default_endpoint(provider)
+        base = (base_url or default).rstrip("/")
+        url = httpx.URL(base)
+        if url.scheme not in ("http", "https") or not url.host:
+            raise ValueError("The endpoint must be an http(s) URL")
+        if url.userinfo or url.query:
+            raise ValueError("Put credentials in the API key, not in the endpoint URL")
+        key = api_key or None
+        # The key in the environment belongs to the environment's endpoint only.
+        if provider == "openai" and not key and base == default:
             key = os.getenv("OPENAI_API_KEY")
-            if not key and httpx.URL(base).host == "api.openai.com":
-                raise ValueError("Set OPENAI_API_KEY for the hosted API")
-        else:
-            raise ValueError("Expected ollama or openai")
+        if provider == "openai" and not key and url.host == "api.openai.com":
+            raise ValueError("Set OPENAI_API_KEY for the hosted API")
         self.model = model
+        self.endpoint = base
         self.client = httpx.Client(
-            base_url=base.rstrip("/") + "/",
+            base_url=base + "/",
             headers={"Authorization": f"Bearer {key}"} if key else {},
             timeout=90, transport=transport,
         )
