@@ -11,3 +11,4 @@
 | 2026-11-24 | System architecture, use-case specifications, ERD and sequence diagrams | Connect PairSample, judge adapters, perturbation engine and initial Streamlit viewer |
 | 2026-11-29 | Connected FYP1 pilot pipeline (PairSample, judge adapters, perturbation engine, paired metrics, Streamlit viewer) | Split local pilot runner and five-page dashboard work into parallel branches |
 | 2026-12-08 | Five-page experiment-running Streamlit dashboard with shared judgestress.runner, scripted offline judges and demo pairs | Draft AP1 functional and non-functional requirements baseline |
+| 2026-12-18 | Draft 1 of 18 AP1 functional requirements and 9 non-functional requirements with acceptance checks and FR traceability | Complete 50-pair two-judge local pilot and merge fyp1/pilot-runner |
