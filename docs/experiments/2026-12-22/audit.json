@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "planned_records": 400,
+  "recorded": 400,
+  "actual_calls": 389,
+  "statuses": {
+    "ok": 365,
+    "invalid": 24,
+    "skipped": 11
+  },
+  "cases": 300,
+  "verified": "All saved raw labels, displayed order, human labels, prompt histories, and reported summary counts remapped independently."
+}
