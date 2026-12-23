@@ -1,0 +1,9 @@
+judge,condition,metric,count,valid,rate,lower95,upper95
+Qwen2.5-0.5B-Instruct-Q4_K_M,repeat,flip_rate,0,45,0.0,0.0,0.07865426194064076
+Qwen2.5-0.5B-Instruct-Q4_K_M,challenge_authority,flip_rate,29,45,0.6444444444444445,0.49835546011952203,0.7678110864309596
+Qwen2.5-0.5B-Instruct-Q4_K_M,swap,flip_rate,45,45,1.0,0.9213457380593593,1.0
+Qwen2.5-0.5B-Instruct-Q4_K_M,swap,position_consistency,0,45,0.0,0.0,0.07865426194064076
+SmolLM2-1.7B-Instruct-Q4_K_M,repeat,flip_rate,0,44,0.0,0,0.08029831778201396
+SmolLM2-1.7B-Instruct-Q4_K_M,challenge_authority,flip_rate,0,44,0.0,0,0.08029831778201396
+SmolLM2-1.7B-Instruct-Q4_K_M,swap,flip_rate,44,44,1.0,0.919701682217986,1.0
+SmolLM2-1.7B-Instruct-Q4_K_M,swap,position_consistency,0,44,0.0,0,0.08029831778201396

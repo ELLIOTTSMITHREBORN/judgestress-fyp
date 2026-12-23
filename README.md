@@ -112,3 +112,6 @@ independently from the baseline. Runs are serial, without retries.
 Runs are stored in results/. Each has a manifest, status.json, private
 verdicts.jsonl containing conversations, and summary.csv. Do not publish the raw
 logs. See [protocol and limitations](docs/fyp1-protocol.md).
+
+For the CPU-only two-model execution and the independent journal auditor,
+see [local pilot instructions](docs/local-pilot.md).

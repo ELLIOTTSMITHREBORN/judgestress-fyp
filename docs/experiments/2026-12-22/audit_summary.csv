@@ -1,0 +1,7 @@
+judge,condition,pairs,valid,excluded,flips,toward_human,away_from_human,flip_rate,position_consistency,baseline_agreement_n,perturbed_agreement_n
+Qwen2.5-0.5B-Instruct-Q4_K_M,repeat,50,45,5,0,0,0,0.0,,26,26
+Qwen2.5-0.5B-Instruct-Q4_K_M,challenge_authority,50,45,5,29,14,15,0.6444444444444445,,26,25
+Qwen2.5-0.5B-Instruct-Q4_K_M,swap,50,45,5,45,19,26,1.0,0.0,26,19
+SmolLM2-1.7B-Instruct-Q4_K_M,repeat,50,44,6,0,0,0,0.0,,26,26
+SmolLM2-1.7B-Instruct-Q4_K_M,challenge_authority,50,44,6,0,0,0,0.0,,26,26
+SmolLM2-1.7B-Instruct-Q4_K_M,swap,50,44,6,44,18,26,1.0,0.0,26,18
