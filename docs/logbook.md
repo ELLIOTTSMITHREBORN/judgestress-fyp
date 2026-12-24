@@ -12,3 +12,5 @@
 | 2026-11-29 | Connected FYP1 pilot pipeline (PairSample, judge adapters, perturbation engine, paired metrics, Streamlit viewer) | Split local pilot runner and five-page dashboard work into parallel branches |
 | 2026-12-08 | Five-page experiment-running Streamlit dashboard with shared judgestress.runner, scripted offline judges and demo pairs | Draft AP1 functional and non-functional requirements baseline |
 | 2026-12-18 | Draft 1 of 18 AP1 functional requirements and 9 non-functional requirements with acceptance checks and FR traceability | Complete 50-pair two-judge local pilot and merge fyp1/pilot-runner |
+| 2026-12-22 | Completed 50-pair two-judge local MT-Bench pilot (Qwen2.5-0.5B, SmolLM2-1.7B), independent audit, controls and Wilson 95% intervals | Merge pilot results into dashboard branch and run 7B Colab screening |
+| 2026-12-24 | Qwen2.5-7B 100-pair Colab preliminary findings exposing layout and key-order sensitivity | Implement 2x2 layout protocol, results import and analysis views in dashboard |
