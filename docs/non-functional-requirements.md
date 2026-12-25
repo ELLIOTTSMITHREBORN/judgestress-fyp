@@ -1,6 +1,6 @@
 # JudgeStress non-functional requirements
 
-WIA3002 - Academic Project I - Draft 1 - 18 December 2026
+WIA3002 - Academic Project I - Draft 2 - 25 December 2026
 
 ## Scope and evidence
 
@@ -16,8 +16,9 @@ The system shall preserve answer identity and compute all reported metrics consi
 
 - **Acceptance AC-NFR-01.** Use four swap cases with known outcomes. Start each with display order AB and baseline A. In order BA, use replies B, A, A and an invalid reply. Assign human references A, B, A and B respectively. Require three valid pairs, one exclusion, two flips, one toward and one away, and position consistency of 1/3. Repeat with all replies invalid and require an undefined rate. Counts must match exactly. Allow only rounding to the displayed precision.
 - **Existing support.** The perturbation engine maps positions to identities. The metrics module aggregates paired verdicts. See tests/test_protocol.py.
-- **Pending.** Compare the independent hand calculation with the dashboard and both CSV exports.
-- **Traces to** FR-03, FR-10, FR-12, FR-14-17.
+- **Additional evidence, 25 December.** The dashboard recomputed all 927 values in the three-model tables from the raw verdicts and matched them within 0.000001.
+- **Pending.** Compare an independent hand calculation with the dashboard and both CSV exports.
+- **Traces to** FR-03, FR-10, FR-12, FR-14-17, FR-22-25.
 
 ### NFR-02 - Reproducibility and traceability - Must
 
@@ -25,7 +26,8 @@ A saved run shall provide enough information to identify the selected samples, r
 
 - **Acceptance AC-NFR-02.** Repeat seeded sampling twice on the same ordered input. Require identical ordered IDs and content hashes. Disconnect the inference service, reopen the run and recompute all six judge-condition summaries for the two-judge, three-perturbation profile. Require exact agreement on counts and agreement within 0.000001 on unrounded rates. Verify that the dataset revision or digest, sampling seed, judge identifiers, generation settings, condition names, prompt histories and code revision are recoverable from the saved evidence.
 - **Existing support.** The dashboard runner records sample hashes and verdict histories. The separate pilot has a detailed manifest and an audit script.
-- **Pending.** Verify complete provenance in the dashboard export, including the seed and code revision.
+- **Additional evidence, 25 December.** Runs now record dataset hash, sampling method and seed, Ollama model digest and quantisation, and generation settings. Rebuilding all 2,079 prompts of the three-model experiment matched the logged call hashes.
+- **Pending.** Record the code revision in the manifest and verify complete provenance in the dashboard export before sign-off.
 - **Traces to** FR-05-11, FR-14-18.
 
 ### NFR-03 - Failure isolation - Must
@@ -94,3 +96,5 @@ Core experiment logic shall be verifiable without live inference so code changes
 ## Verification record
 
 For each check, record the requirement ID, Git commit, date, tester role, OS, CPU, RAM, Python version, dependency versions, input digest, expected outcome, measured outcome, evidence path and status (Pass, Fail, Blocked or Not run).
+
+For NFR-06, document the reference machine before collecting timings and use one local browser session and fixed input for every repetition. For NFR-07, agree on the participant group, permission and task sheet before recruiting.

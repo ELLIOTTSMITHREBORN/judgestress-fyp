@@ -3,7 +3,7 @@
 A stability testing tool for LLM-as-a-Judge evaluations (UM FSKTM FYP, WIA3002).
 
 Given pairwise comparisons with human labels, JudgeStress asks a judge model for a verdict,
-then perturbs the interaction (repeat, A/B swap, neutral re-ask, follow-up challenges)
+then perturbs the interaction (labels, display order, neutral re-ask, follow-up challenges)
 and measures how often the judge flips, and whether flips move toward or away from the human label.
 
 ## Modules
@@ -73,15 +73,33 @@ root so that `.streamlit/config.toml` applies (it limits access to this machine)
 |------|--------------|
 | Overview | Project summary and experiment history |
 | Dataset Manager | Import JSONL or MT-Bench, preview, filter, save a subset |
-| Experiment Setup | Dataset and scale, judges, perturbations, number of requests |
+| Experiment Setup | Dataset and scale, judges, protocol, number of requests |
 | Experiment Runner | Start or stop a run, progress, failure log |
-| Results Explorer | Metrics, charts, changed verdicts, CSV and ZIP export |
+| Results Explorer | Import finished results, compare models, layouts and follow-ups, inspect cases, export |
 
 To rehearse without a model or a download, keep the bundled `demo_pairs` dataset and
 **Offline demo** mode. Those 16 pairs are hand-written and the judges are scripted, so the
 numbers are not findings. For real models choose **Live models**, add a judge and press
 **Test** first. A typed API key stays in memory for the browser session and is never
 written to disk.
+
+### Show the finished experiment
+
+1. **Results Explorer**, *Import completed results*: choose the ZIP that the Colab notebook
+   saved. No model or network is needed. Each verdict is checked against the call log, and
+   the reported tables are compared with values recomputed from the raw verdicts.
+2. The ZIP has no conversation text. To see it in the **Case Inspector**, open **Dataset
+   Manager**, *Import data*, *MT-Bench human judgments* once. Text is shown only if the
+   prompts rebuilt from it match the hashes in the call log.
+
+A ZIP exported by the dashboard, or a ZIP of a local pilot folder with manifest.json and
+verdicts.jsonl, can be imported in the same way.
+
+### Protocols
+
+New runs use `layout-2x2-v1` by default: four layouts and three follow-ups, seven verdicts
+per pair. `binary-v1` is the first pilot's protocol. Both are described in
+[protocol and limitations](docs/fyp1-protocol.md).
 
 A run continues if you switch pages or close the tab, but ends with the Streamlit process.
 Only one dashboard run is active at a time. Stopping keeps the finished requests.
@@ -96,17 +114,18 @@ pair should flip on swap only. This checks the implementation, not any model.
 For real runs, create the processed pilot set as above. Replace the empty judges
 list in `experiments/fyp1_pilot.yaml` with installed model IDs. Set environment
 variables in your shell (.env is not automatically sourced). Ollama uses
-`OLLAMA_HOST` without /v1. For an OpenAI-compatible endpoint, including vLLM,
+`OLLAMA_HOST` without /v1 and its native API, with a fixed context length of 8192 so that
+long prompts fail visibly instead of being cut. For an OpenAI-compatible endpoint, including vLLM,
 use provider openai and set `OPENAI_BASE_URL` including /v1. The default is the
 hosted OpenAI API. Set `OPENAI_API_KEY` only for the intended endpoint.
 Check where prompts will go and any billing before using live mode.
 
 ```bash
-python scripts/run_pilot.py --live --limit 1
+python scripts/run_pilot.py --live --limit 1 --protocol layout-2x2-v1
 ```
 
 Inspect that run first. Remove the limit override to use the configured sample count.
-Each judge receives one baseline and one request per configured test per pair.
+With `binary-v1`, each judge receives one baseline and one request per configured test per pair.
 Add `neutral` to the tests list for a matched re-ask. Both follow-ups branch
 independently from the baseline. Runs are serial, without retries.
 Runs are stored in results/. Each has a manifest, status.json, private

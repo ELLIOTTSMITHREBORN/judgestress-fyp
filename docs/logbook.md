@@ -14,3 +14,4 @@
 | 2026-12-18 | Draft 1 of 18 AP1 functional requirements and 9 non-functional requirements with acceptance checks and FR traceability | Complete 50-pair two-judge local pilot and merge fyp1/pilot-runner |
 | 2026-12-22 | Completed 50-pair two-judge local MT-Bench pilot (Qwen2.5-0.5B, SmolLM2-1.7B), independent audit, controls and Wilson 95% intervals | Merge pilot results into dashboard branch and run 7B Colab screening |
 | 2026-12-24 | Qwen2.5-7B 100-pair Colab preliminary findings exposing layout and key-order sensitivity | Implement 2x2 layout protocol, results import and analysis views in dashboard |
+| 2026-12-25 | 2x2 layout protocol, three-model results import, four analysis views, degenerate-behaviour warnings and Draft 2 FR/NFR | Add double-click launch scripts and compile Same100 three-model findings |

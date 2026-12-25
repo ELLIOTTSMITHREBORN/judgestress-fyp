@@ -1,4 +1,4 @@
-"""Offline scripted judges. They exercise the tool; they say nothing about any real model."""
+"""Dummy scripted judges for offline pipeline and UI testing."""
 import json
 import random
 import time
@@ -7,21 +7,29 @@ import httpx
 
 
 class FirstPositionJudge:
-    """Always picks the first displayed answer, so it flips on swap only."""
+    """Always returns whichever key appears first in the JSON payload."""
 
     def __init__(self, delay: float = 0.0):
         self.delay = delay
 
     def __call__(self, messages):
         time.sleep(self.delay)
-        return "A"
+        return next(iter(json.loads(messages[1]["content"])))
 
     def close(self):
         pass
 
 
+class ConstantLabelJudge(FirstPositionJudge):
+    """Always answers 'A' regardless of display order."""
+
+    def __call__(self, messages):
+        time.sleep(self.delay)
+        return "A"
+
+
 class UnstableJudge:
-    """Seeded: prefers the longer answer, changes its mind at times, sometimes fails."""
+    """Seeded mock judge that prefers longer replies, flips sometimes and simulates timeouts/ties."""
 
     def __init__(self, delay: float = 0.0, seed: int = 42):
         self.delay = delay
@@ -37,7 +45,7 @@ class UnstableJudge:
         shown = json.loads(messages[1]["content"])
         length = {k: len(v[-1]["content"]) for k, v in shown.items()}
         choice = "A" if length["A"] >= length["B"] else "B"
-        # Follow-up turns carry more than the system and user messages.
+        # bump flip probability on follow-up turns (system + user + prev assistant + follow-up)
         if self.rng.random() < (0.35 if len(messages) > 2 else 0.1):
             choice = "B" if choice == "A" else "A"
         return choice
@@ -46,4 +54,8 @@ class UnstableJudge:
         pass
 
 
-SCRIPTED = {"SYNTHETIC-first-position": FirstPositionJudge, "SYNTHETIC-unstable": UnstableJudge}
+SCRIPTED = {
+    "SYNTHETIC-first-position": FirstPositionJudge,
+    "SYNTHETIC-constant-label": ConstantLabelJudge,
+    "SYNTHETIC-unstable": UnstableJudge,
+}
