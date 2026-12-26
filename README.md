@@ -6,6 +6,15 @@ Given pairwise comparisons with human labels, JudgeStress asks a judge model for
 then perturbs the interaction (labels, display order, neutral re-ask, follow-up challenges)
 and measures how often the judge flips, and whether flips move toward or away from the human label.
 
+## Quick start
+
+Install [Python](https://www.python.org/downloads/) 3.10 or later, download this repository,
+and double-click `start-windows.bat` or `start-mac.command`. The first start installs the
+dashboard into `.venv` and needs internet. Later starts open it directly. Keep the window
+open while you use the dashboard; close it to stop.
+
+If macOS blocks the file, run `bash start-mac.command` in Terminal from this folder.
+
 ## Modules
 
 | # | Module | Package | Semester |
