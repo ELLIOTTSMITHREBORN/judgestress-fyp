@@ -16,3 +16,4 @@
 | 2026-12-24 | Qwen2.5-7B 100-pair Colab preliminary findings exposing layout and key-order sensitivity | Implement 2x2 layout protocol, results import and analysis views in dashboard |
 | 2026-12-25 | 2x2 layout protocol, three-model results import, four analysis views, degenerate-behaviour warnings and Draft 2 FR/NFR | Add double-click launch scripts and compile Same100 three-model findings |
 | 2026-12-27 | Double-click Windows/macOS launchers, Same100 three-model findings, audit scripts and portable notebooks | Assemble FYP1 deliverables index and baseline requirements table |
+| 2026-12-28 | FYP1 deliverables index, baseline requirements traceability table and root README deliverables link | Merge fyp1/dashboard into main and verify test suite |
