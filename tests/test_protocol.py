@@ -65,10 +65,11 @@ def test_endpoint_and_secret_isolation(monkeypatch, provider):
     monkeypatch.setenv("OPENAI_BASE_URL", "https://example.invalid/v1")
     monkeypatch.setenv("OLLAMA_HOST", "http://localhost:11434")
     def respond(request):
-        assert request.url.path == "/v1/chat/completions"
+        assert request.url.path == ("/v1/chat/completions" if provider == "openai" else "/api/chat")
         assert ("authorization" in request.headers) == (provider == "openai")
         assert json.loads(request.content)["model"] == "judge"
-        return httpx.Response(200, json={"choices": [{"message": {"content": "A"}}]})
+        message = {"message": {"content": "A"}}
+        return httpx.Response(200, json={"choices": [message]} if provider == "openai" else message)
     judge = ChatJudge("judge", provider, httpx.MockTransport(respond))
     try:
         assert judge(prompt(sample())) == "A"

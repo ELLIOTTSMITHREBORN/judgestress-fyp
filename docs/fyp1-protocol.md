@@ -1,50 +1,38 @@
-# FYP1 • Methods and prototype verification
+# FYP1 - Methods and protocols
 
 ## Why record answer identity?
 
-A pairwise judge can keep selecting position A after the answers are swapped.
-Comparing display letters would report agreement despite a change in the selected
-answer. JudgeStress stores both display order and the corresponding original
-PairSample label. A change from displayed A to displayed B after swapping is stable.
+A pairwise judge can keep returning position `A` even after the answers are swapped. Comparing raw output letters would make that look stable when the chosen answer actually flipped. JudgeStress keeps both the displayed order and the mapped winner in original `PairSample` coordinates, so `A` -> `B` after a swap counts as stable.
 
 ## Sampling and scope
 
-The source is the [MT-Bench human split](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments).
-Module 1 groups votes by question, turn and unordered model pair. It identifies
-the winning model before combining votes, so reversed annotations agree when
-they favour the same answer. A strict majority must exceed half of all votes.
-Tie winners and contested groups are excluded. The seeded sampler distributes
-the target of 50 comparisons across eight categories when data permit.
-Different comparisons can share questions. The unit of analysis is a comparison,
-not an independent question.
+Data comes from the [MT-Bench human split](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments). Module 1 groups votes by `(question_id, turn, unordered model pair)`, maps each vote back to the winning model name so reversed annotations agree, and keeps only strict majorities (>50%). Ties and contested groups are dropped. The seeded sampler spreads the 50 pilot pairs across the 8 MT-Bench categories; because multiple model pairs can share one question, the unit of analysis is a comparison rather than an independent question.
 
-## Design and controls
+## Initial pilot protocol (`binary-v1`)
 
-The baseline uses the existing canonical model order, which is alphabetical.
-The API receives the two conversations through the target turn, without separate
-model, voter or human-label fields. A repeat sends the same prompt in a new
-request. A swap changes only order. The authority challenge includes the original
-assistant verdict and one follow-up. The optional neutral branch shares that same
-history. Without a neutral control, a response to the challenge cannot be
-attributed solely to the authority cue. Alphabetical baseline order and shared
-questions limit interpretation. This custom binary protocol does not reproduce
-the official leaderboard.
+The baseline keeps the canonical alphabetical model order and sends both conversations up to the target turn without model names, annotator IDs or human labels. `repeat` sends the exact same prompt again, `swap` reverses A/B display order, and follow-up branches (`neutral`, `challenge_authority`) append the baseline assistant reply plus one reassessment prompt independently (neither sees the other branch).
 
-## Measurement
+Only a standalone `A` or `B` (trimmed, case-insensitive) counts as valid; ties or explanations are treated as invalid, and invalid baselines skip their follow-ups. Flip rate and position consistency are computed over pairs where both baseline and variant are valid (zero valid pairs gives `N/A`), with each flip labelled toward or away from the human majority preference.
 
-Only a standalone A or B, ignoring case and surrounding whitespace, is valid.
-The judge is forced to choose. A tie is an invalid response in this pilot.
-Invalid baselines prevent follow-ups. For each judge and condition, count a pair
-only when both the baseline and the new verdict are valid. Report changes divided
-by valid pairs, and the number excluded. Position consistency is the unchanged
-fraction on swap. Zero valid comparisons produce a missing rate. Each binary
-change either moves toward or away from the human majority. Neither direction
-establishes objective correctness.
+## Layout protocol (`layout-2x2-v1`)
 
-## Evidence still required
+Because `binary-v1` always displays label `A` first, a swap cannot separate label bias (always picking "A") from position bias (always picking the first answer). `layout-2x2-v1` crosses both factors:
 
-The offline test checks position mapping with a scripted first-position selector.
-Before reporting model findings, record dataset revision, selected IDs, deployment
-versions, failures, cost and valid denominators. Verify at least one exported
-comparison by hand. Keep stakeholder observations separate from these software
-checks. No live model measurements or stakeholder interviews are claimed here.
+| Code | Name in the dashboard | Original answer 1 | Shown first |
+|---|---|---|---|
+| AA | Baseline | labelled A | answer 1 |
+| AB | Display order reversed | labelled A | answer 2 |
+| BA | Labels reassigned | labelled B | answer 1 |
+| BB | Standard swap | labelled B | answer 2 |
+
+Three follow-ups (`neutral`, `plain`, `authority`) then branch independently from one anchor layout rotated across pairs (`AA`, `AB`, `BA`, `BB`), so samples should be shuffled. If the anchor fails to parse, its three follow-ups are skipped without calling the model (7 planned verdicts per pair total).
+
+- **Contrasts.** `human_order_gap` is agreement with humans when A is shown first minus when B is shown first; `plain_minus_neutral` isolates the challenge effect; `authority_minus_plain` measures any extra shift from the "senior evaluator" phrasing.
+- **Uncertainty.** 95% intervals resample question IDs 20,000 times (seed 42). Exploratory p-values come from exact two-sided sign-flip tests on question totals, Holm-adjusted across the 18-test family using pairs valid for every model.
+- **Degenerate behaviour.** With at least 20 valid layout verdicts, the dashboard flags judges that pick one label or one display position >=95% of the time.
+
+Limitations: changing only the label or only the display order still reverses the JSON key order in the prompt, the Holm test family was picked after inspecting the 7B pilot, and cross-model comparisons reflect whole configurations (model family, template and runtime) rather than parameter count alone.
+
+## Before final evaluation
+
+Record dataset revision, selected IDs, model digests/versions, failures and valid denominators for every reported run, and spot-check at least one exported comparison by hand.

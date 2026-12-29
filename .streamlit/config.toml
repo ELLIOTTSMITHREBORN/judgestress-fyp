@@ -1,0 +1,15 @@
+# Runs hold private conversations and can cost money: listen on this machine only.
+[server]
+address = "localhost"
+maxUploadSize = 200
+showEmailPrompt = false
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"

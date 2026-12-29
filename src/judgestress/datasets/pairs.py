@@ -1,9 +1,4 @@
-"""Module 1: test set management.
-
-A PairSample is one pairwise comparison with a human label. Every source
-(MT-Bench, AlpacaEval, a user's own JSONL) is converted into this one shape,
-so the rest of the tool never needs to know where a sample came from.
-"""
+"""PairSample format and loaders for MT-Bench / custom JSONL files."""
 from __future__ import annotations
 
 import json
@@ -20,7 +15,7 @@ class PairSample:
     conversation_a: list[dict]   # [{"role": "user"|"assistant", "content": str}, ...]
     conversation_b: list[dict]
     human_label: str             # "A", "B" or "tie"
-    turn: int = 1                # which assistant turn is being judged
+    turn: int = 1                # target assistant turn (1-indexed)
     source: str = "custom"
     meta: dict = field(default_factory=dict)
 
@@ -36,7 +31,7 @@ _MTBENCH_WINNER = {"model_a": "A", "model_b": "B", "tie": "tie", "tie (bothbad)"
 
 
 def from_mtbench_row(row: dict, index: int) -> PairSample:
-    """Convert one row of lmsys/mt_bench_human_judgments into a PairSample."""
+    """Convert one row from lmsys/mt_bench_human_judgments into a PairSample."""
     winner = _MTBENCH_WINNER.get(row["winner"])
     if winner is None:
         raise ValueError(f"unknown MT-Bench winner value: {row['winner']!r}")
@@ -74,5 +69,10 @@ def load_mtbench_human(path: str | Path, limit: int | None = None) -> list[PairS
 
 
 def load_jsonl(path: str | Path) -> list[PairSample]:
-    """Load a JSONL file already in PairSample shape (for user-supplied test sets)."""
     return [PairSample(**row) for row in iter_jsonl(path)]
+
+
+def question_of(sample: PairSample) -> str:
+    # multiple model pairs often share one MT-Bench question_id; fall back to first prompt for custom sets
+    question = sample.meta.get("question_id")
+    return str(question) if question is not None else sample.conversation_a[0]["content"]

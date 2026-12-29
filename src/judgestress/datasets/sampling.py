@@ -1,13 +1,4 @@
-"""Build a clean, stratified pilot set from MT-Bench human judgments.
-
-Steps:
-1. Group votes on the same comparison (question, turn, model pair). Several
-   annotators often judged the same pair, sometimes with A/B swapped.
-2. Merge each group into one label by majority vote. Groups with no strict
-   majority are dropped as contested; groups whose majority is a tie are
-   dropped too (FYP1 measures flips between A and B only).
-3. Draw a stratified random sample across the 8 MT-Bench categories.
-"""
+"""Merge repeated MT-Bench annotations and draw a stratified sample across the 8 categories."""
 from __future__ import annotations
 
 import random
@@ -16,7 +7,7 @@ from dataclasses import dataclass
 
 from .pairs import PairSample
 
-# MT-Bench question ids 81-160, ten per category, in this order.
+# MT-Bench question ids 81-160, 10 per category in this fixed order
 CATEGORIES = ["writing", "roleplay", "reasoning", "math",
               "coding", "extraction", "stem", "humanities"]
 
@@ -40,7 +31,6 @@ class MergeStats:
 
     @property
     def human_unanimity(self) -> float | None:
-        """Share of multi-annotator groups where every annotator agreed."""
         if not self.multi_annotator_groups:
             return None
         return self.unanimous_multi_groups / self.multi_annotator_groups
@@ -55,22 +45,25 @@ def _winner_model(s: PairSample) -> str:
 
 
 def merge_votes(samples: list[PairSample]) -> tuple[list[PairSample], MergeStats]:
-    """Merge repeated annotations into one majority-labelled, tie-free sample per comparison."""
+    """Group repeated votes on the same (question, turn, model pair) and keep strict majorities."""
     stats = MergeStats(raw_votes=len(samples))
     groups: dict[tuple, list[PairSample]] = defaultdict(list)
     for s in samples:
+        # annotators sometimes saw the exact same pair with A/B swapped, so key on sorted model names
         first, second = sorted((s.meta["model_a"], s.meta["model_b"]))
         groups[(s.meta["question_id"], s.turn, first, second)].append(s)
     stats.groups = len(groups)
 
     merged: list[PairSample] = []
     for (qid, turn, first, second), votes in sorted(groups.items()):
+        # map A/B back to winning model name before counting so swapped annotations agree
         counts = Counter(_winner_model(v) for v in votes)
         if len(votes) > 1:
             stats.multi_annotator_groups += 1
             if len(counts) == 1:
                 stats.unanimous_multi_groups += 1
         (top, top_n) = counts.most_common(1)[0]
+        # require strict majority (>50% of all votes), so e.g. a 2-1-1 split gets dropped as contested
         if top_n * 2 <= len(votes):
             stats.dropped_contested += 1
             continue
@@ -78,7 +71,7 @@ def merge_votes(samples: list[PairSample]) -> tuple[list[PairSample], MergeStats
             stats.dropped_tie += 1
             continue
 
-        # Fix the orientation: A is always the alphabetically first model.
+        # fix canonical orientation: A is always the alphabetically first model name
         ref = votes[0]
         if ref.meta["model_a"] == first:
             conv_first, conv_second = ref.conversation_a, ref.conversation_b
@@ -106,7 +99,6 @@ def merge_votes(samples: list[PairSample]) -> tuple[list[PairSample], MergeStats
 
 
 def stratified_sample(samples: list[PairSample], n: int, seed: int = 42) -> list[PairSample]:
-    """Draw about n samples, spread as evenly as possible across categories."""
     rng = random.Random(seed)
     by_cat: dict[str, list[PairSample]] = defaultdict(list)
     for s in samples:
@@ -115,11 +107,10 @@ def stratified_sample(samples: list[PairSample], n: int, seed: int = 42) -> list
     if not cats:
         return []
 
-    # Even quota per category; leftover slots go to randomly chosen categories.
     quota = {c: n // len(cats) for c in cats}
     for c in rng.sample(cats, n % len(cats)):
         quota[c] += 1
-    # A category with too few samples hands its spare slots to the others.
+    # if a category ran short, pass its leftover slots to the other categories in order
     spare = 0
     for c in cats:
         if quota[c] > len(by_cat[c]):

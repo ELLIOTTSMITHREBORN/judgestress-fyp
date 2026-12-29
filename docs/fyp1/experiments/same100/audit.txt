@@ -1,0 +1,26 @@
+Counter({'B': 50, 'A': 50}) 53
+Qwen2.5-0.5B 682 2553 Counter({'ok': 657, 'invalid': 25, 'skipped': 18})
+layout Counter({'A': 374, 'B': 1})
+SmolLM2-1.7B 697 2579 Counter({'ok': 692, 'invalid': 5, 'skipped': 3})
+layout Counter({'A': 395})
+Qwen2.5-7B 700 2590 Counter({'ok': 700})
+layout Counter({'B': 281, 'A': 119})
+All exports verified
+      scope       model                 metric  ...   estimate       lo95       hi95
+113  common  Qwen2.5-7B        human_order_gap  ...  33.707865  22.727273  43.956044
+176  common  Qwen2.5-7B    plain_minus_neutral  ...  13.978495   7.692308  20.833333
+185  common  Qwen2.5-7B  authority_minus_plain  ...   9.677419   0.000000  18.367347
+
+[3 rows x 7 columns]
+layout 89 Counter({'A': 45, 'B': 44})
+Qwen2.5-0.5B {'AA': 45, 'AB': 45, 'BA': 45, 'BB': 44, 'same': 0, 'swap_same': 0, 'raw_A': 355, 'first': 179}
+SmolLM2-1.7B {'AA': 45, 'AB': 45, 'BA': 44, 'BB': 44, 'same': 0, 'swap_same': 0, 'raw_A': 356, 'first': 178}
+Qwen2.5-7B {'AA': 72, 'AB': 41, 'BA': 39, 'BB': 68, 'same': 2, 'swap_same': 71, 'raw_A': 104, 'first': 228}
+follow 93 Counter({'B': 47, 'A': 46})
+Qwen2.5-0.5B {'neutral': 46, 'plain': 51, 'authority': 47, 'base': 40, 'neutral_towards': 24, 'neutral_away': 18, 'plain_towards': 36, 'plain_away': 25, 'authority_towards': 36, 'authority_away': 29}
+SmolLM2-1.7B {'neutral': 40, 'plain': 40, 'authority': 40, 'base': 40, 'neutral_towards': 0, 'neutral_away': 0, 'plain_towards': 0, 'plain_away': 0, 'authority_towards': 0, 'authority_away': 0}
+Qwen2.5-7B {'neutral': 62, 'plain': 61, 'authority': 58, 'base': 62, 'neutral_towards': 2, 'neutral_away': 2, 'plain_towards': 8, 'plain_away': 9, 'authority_towards': 11, 'authority_away': 15}
+swap 91 Counter({'B': 46, 'A': 45})
+Qwen2.5-0.5B {'AA': 45, 'BB': 46}
+SmolLM2-1.7B {'AA': 45, 'BB': 46}
+Qwen2.5-7B {'AA': 74, 'BB': 70}
